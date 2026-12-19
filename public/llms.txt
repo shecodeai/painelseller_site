@@ -1,32 +1,26 @@
 # Painel Seller
 
-> Plataforma de performance para vendedores da Amazon Brasil. Mostra o lucro líquido real de cada produto — comissão, tarifa FBA, armazenagem, Ads e imposto cruzados com o custo, produto por produto, num painel só. Está captando vendedores para um piloto gratuito.
+> Plataforma de performance para vendedores da Amazon Brasil. O Monitor de Vendas mostra as vendas do dia em tempo real, com as taxas, o repasse aproximado, o comparativo hora a hora e os produtos que mais vendem. É grátis para lojas com até 1.000 vendas por mês.
 
-O Painel Seller resolve uma dor concreta de quem vende em marketplace: entender o que realmente sobra depois que a venda acontece. Comissão, publicidade, logística e serviços chegam a consumir entre 35% e 40% do faturamento bruto, e a maioria dos vendedores não consegue ver isso de forma clara e consolidada.
+## Telas
+- Monitor de Vendas: vendas de hoje, taxas, repasses, pedidos, cancelamentos e ranking de produtos
+- Performance de Vendas: faturamento, lucro bruto e margem por período
+- Pedidos: cada pedido com valor, taxas, custo do produto, imposto, lucro bruto e margem
+- Detalhes dos Produtos: custo de cada produto e lucro bruto por unidade
 
-## Pra quem é
-- Vendedores com catálogo ativo na Amazon Brasil
-- Quem não sabe a margem real dos produtos
-- Quem quer clareza nas taxas antes de decidir preço
+## Planos
+- Gratuito: Monitor de Vendas, até 1.000 vendas por mês, sem cartão de crédito
+- Start: todas as telas, até 1.500 vendas por mês, 7 dias grátis sem cartão
+- Preços e condições na página inicial
 
-## O que o painel responde
-- Como estão minhas vendas agora? (tempo real, sem planilha)
-- Quanto lucrei em cada pedido? (margem líquida já descontada)
-- Quanto a Amazon me pagou? (repasse líquido e quando cai)
-- O que devo comprar, quanto e quando? (previsão de ruptura)
-- Esse produto está me dando lucro? (classificação Campeão, Estável ou Em Queda)
-- Quanto estou gastando em Ads por produto? (saúde da campanha)
-- O que preciso fazer pra vender mais? (direcionamento baseado em dados)
-- Esse preço é competitivo antes de eu publicar? (simulação com cenário competitivo)
-
-## Quem constrói
-Parceria entre a She.codeAI (tecnologia) e a Agência Ainah. As recomendações nascem da metodologia de gestão de contas da Agência Ainah.
-
-## Piloto
-- Gratuito, sem cartão de crédito
-- Vagas limitadas para vendedores com catálogo ativo na Amazon Brasil
+## Como funciona
 - 100% web, sem instalação
-- Conexão pela autorização oficial da Amazon (não pede login e senha da sua conta)
+- A conexão com o marketplace é feita com a sua permissão, pela autenticação da sua conta de vendedor. Não pedimos login nem senha da sua conta
+- Você pode desconectar quando quiser
 
 ## Links
-- [Site oficial](https://www.painelseller.com.br): landing do piloto, com formulário de cadastro
+- [Site oficial](https://www.painelseller.com.br)
+- [App](https://app.painelseller.com.br)
+- [Termos de Uso](https://app.painelseller.com.br/termos-de-uso)
+- [Política de Privacidade](https://app.painelseller.com.br/privacidade)
+- Contato: contato@painelseller.com.br
