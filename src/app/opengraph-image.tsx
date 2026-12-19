@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Painel Seller — Piloto gratuito para vendedores Amazon Brasil";
+export const alt = "Painel Seller — Monitor de Vendas grátis para vendedores Amazon Brasil";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -63,7 +63,7 @@ export default async function Image() {
             marginBottom: 32,
           }}
         >
-          Feito para vendedores Amazon Brasil · Vagas limitadas no piloto
+          Feito para vendedores Amazon Brasil
         </div>
 
         <div
@@ -76,11 +76,11 @@ export default async function Image() {
             maxWidth: 920,
           }}
         >
-          Você sabe quanto está lucrando em tempo real?
+          Acompanhar suas vendas e seu lucro nunca foi tão fácil.
         </div>
 
         <div style={{ display: "flex", fontSize: 24, color: "#D8CDE9", marginTop: 28, maxWidth: 800 }}>
-          Comissão, tarifa FBA, Ads e imposto, cruzados com seu custo, produto por produto, num painel só.
+          Monitor de Vendas grátis: vendas de hoje em tempo real, taxas, repasses, pedidos e ranking de produtos.
         </div>
       </div>
     ),
