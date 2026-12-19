@@ -8,7 +8,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cyc: 'mensal', open: 0, t: 1, sc: 0.78, swapped: true, flash: false, act: 'mon', vplay: false };
+    this.state = { cyc: 'mensal', open: 0, t: 1, sc: 0.78, swapped: true, flash: false, act: 'mon', vplay: false, vmuted: false, vhint: true };
     this.setWrap = (el) => {
       if (this.ro) { this.ro.disconnect(); this.ro = null; }
       if (!el) return;
@@ -18,6 +18,7 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    this.setupVideo();
     const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     
     const now0 = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -45,7 +46,47 @@ class Component extends DCLogic {
       }
     } catch (e) {}
   }
-  componentWillUnmount() { if (this.fio) this.fio.disconnect(); if (this.pzro) this.pzro.disconnect(); if (this.pzmo) this.pzmo.disconnect(); if (this.tick) clearTimeout(this.tick); if (this.swap) clearTimeout(this.swap); if (this.unflash) clearTimeout(this.unflash); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); }
+  // Vídeo do Monitor (YouTube): começa sozinho, mudo, quando o módulo aparece na tela, e roda a 1,5x.
+  // Navegadores só deixam tocar sem clique se estiver mudo; o clique na capa toca com som.
+  setupVideo() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const YT = 'https://www.youtube-nocookie.com';
+    const RATE = 1.5;
+    const frame = () => document.querySelector('iframe[title^="Monitor de Vendas"]');
+    const send = (msg) => { const f = frame(); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify(msg), YT); };
+    let rateSet = false;
+    window.addEventListener('message', (e) => {
+      if (e.origin !== YT) return;
+      let d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+      if (!d || typeof d !== 'object') return;
+      const info = d.info || {};
+      if (!rateSet && (d.event === 'onReady' || (d.event === 'infoDelivery' && info.playerState === 1))) {
+        rateSet = true;
+        send({ event: 'command', func: 'setPlaybackRate', args: [RATE] });
+      }
+      if (d.event === 'infoDelivery' && info.muted === false && this.state.vhint) this.setState({ vhint: false });
+    });
+    document.addEventListener('load', (e) => {
+      const f = e.target;
+      if (f && f.tagName === 'IFRAME' && f === frame() && f.src.indexOf(YT) === 0) send({ event: 'listening', id: 'ps-video', channel: 'widget' });
+    }, true);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const btn = document.querySelector('.vplay');
+    // o pai do botão é um bloco display: contents (sem caixa); a caixa 16:9 do vídeo é o avô
+    const box = btn && btn.parentElement && btn.parentElement.parentElement;
+    if (!reduce && box && 'IntersectionObserver' in window) {
+      this.vio = new IntersectionObserver((entries) => {
+        if (entries.some((x) => x.isIntersecting) && !this.state.vplay) {
+          this.setState({ vplay: true, vmuted: true });
+          this.vio.disconnect();
+          this.hintTimer = setTimeout(() => this.setState({ vhint: false }), 12000);
+        }
+      }, { threshold: 0.5 });
+      this.vio.observe(box);
+    }
+  }
+  componentWillUnmount() { if (this.vio) this.vio.disconnect(); if (this.hintTimer) clearTimeout(this.hintTimer); if (this.fio) this.fio.disconnect(); if (this.pzro) this.pzro.disconnect(); if (this.pzmo) this.pzmo.disconnect(); if (this.tick) clearTimeout(this.tick); if (this.swap) clearTimeout(this.swap); if (this.unflash) clearTimeout(this.unflash); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); }
   reveal() {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('js-rv');
@@ -120,7 +161,7 @@ class Component extends DCLogic {
         if (typeof document !== 'undefined' && document.startViewTransition && !reduce) document.startViewTransition(run); else run();
       };
     });
-    const v = Object.assign(this.monitor(), P, { vplay: this.state.vplay, vthumb: !this.state.vplay, vsrc: this.state.vplay ? 'https://www.youtube-nocookie.com/embed/tWsH488Zx3U?autoplay=1&rel=0' : 'about:blank', playVid: () => this.setState({ vplay: true }), L: this.monitor(1, true, false), spark, price: C[cyc].p, note: C[cyc].n,
+    const v = Object.assign(this.monitor(), P, { vplay: this.state.vplay, vthumb: !this.state.vplay, vsrc: this.state.vplay ? 'https://www.youtube-nocookie.com/embed/tWsH488Zx3U?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (this.state.vmuted ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) : 'about:blank', vhint: this.state.vplay && this.state.vmuted && this.state.vhint, playVid: () => this.setState({ vplay: true, vmuted: false }), L: this.monitor(1, true, false), spark, price: C[cyc].p, note: C[cyc].n,
       pm: cyc === 'mensal', ps: cyc === 'semestral', pa: cyc === 'anual',
       sm: cyc === 'mensal' ? on : off, ss: cyc === 'semestral' ? on : off, sa: cyc === 'anual' ? on : off,
       pickM: () => this.setState({ cyc: 'mensal' }),
